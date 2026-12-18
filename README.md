@@ -11,6 +11,8 @@
 [![Flutter](https://img.shields.io/badge/Flutter-Android%20%7C%20iOS%20%7C%20Windows%20%7C%20Web-02569B?logo=flutter)](https://flutter.dev)
 [![Rust](https://img.shields.io/badge/Rust-Axum%20%7C%20SQLite%20%7C%20SQLx-000000?logo=rust)](https://www.rust-lang.org)
 
+[下载 v0.1.0-alpha](https://github.com/Altairpaca/fenli/releases/tag/v0.1.0) · [在线文档](./docs) · [参与讨论](https://github.com/Altairpaca/fenli/discussions)
+
 </div>
 
 ---

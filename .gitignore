@@ -17,6 +17,7 @@ apps/fenli_app/ios/.symlinks/
 apps/fenli_app/ios/Flutter/ephemeral/
 apps/fenli_app/windows/flutter/ephemeral/
 **/*.iml
+**/.kotlin/
 .idea/
 .vscode/
 # Local data / secrets
