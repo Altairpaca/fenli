@@ -15,8 +15,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl git unzip xz-utils zip libglu1-mesa \
     && rm -rf /var/lib/apt/lists/*
 # 固定 Flutter 版本（与本地验证的 3.50.3 对齐），避免第三方镜像标签漂移
-RUN curl -fsSL https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz \
-      | tar -xJ -C /opt
+RUN curl --http1.1 -fL -C - --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 30 \
+      -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz \
+    && tar -xJf /tmp/flutter.tar.xz -C /opt \
+    && rm -f /tmp/flutter.tar.xz
 ENV PATH="/opt/flutter/bin:${PATH}"
 RUN git config --global --add safe.directory /opt/flutter \
     && flutter config --no-analytics >/dev/null \
