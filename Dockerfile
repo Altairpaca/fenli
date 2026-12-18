@@ -9,7 +9,18 @@ COPY services/fenli-server ./services/fenli-server
 RUN cargo build --release -p fenli-server
 
 # ---------- Stage 2: Flutter Web client ----------
-FROM ghcr.io/cirruslabs/flutter:stable AS web-builder
+FROM debian:bookworm-slim AS web-builder
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git unzip xz-utils zip libglu1-mesa \
+    && rm -rf /var/lib/apt/lists/*
+# 固定 Flutter 版本（与本地验证的 3.50.3 对齐），避免第三方镜像标签漂移
+RUN curl -fsSL https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz \
+      | tar -xJ -C /opt
+ENV PATH="/opt/flutter/bin:${PATH}"
+RUN git config --global --add safe.directory /opt/flutter \
+    && flutter config --no-analytics >/dev/null \
+    && flutter --version
 WORKDIR /src
 COPY apps/fenli_app/pubspec.yaml apps/fenli_app/pubspec.lock ./apps/fenli_app/
 WORKDIR /src/apps/fenli_app
@@ -29,5 +40,5 @@ ENV FENLI_WEB_DIR=/app/web
 ENV FENLI_ALLOW_REGISTRATION=true
 VOLUME ["/data"]
 EXPOSE 8787
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD bash -c 'exec 3<>/dev/tcp/127.0.0.1/8787 && printf "GET /health HTTP/1.0\\r\\n\\r\\n" >&3 && head -1 <&3 | grep -q "200"' || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD bash -c 'exec 3<>/dev/tcp/127.0.0.1/8787 && printf "GET /health HTTP/1.0\r\n\r\n" >&3 && head -1 <&3 | grep -q "200"' || exit 1
 ENTRYPOINT ["/usr/local/bin/fenli-server"]
