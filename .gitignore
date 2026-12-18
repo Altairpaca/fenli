@@ -1,0 +1,31 @@
+# Rust
+/target/
+**/*.rs.bk
+# Flutter / Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/generated_plugin_registrant.dart.bak
+apps/fenli_app/android/.gradle/
+apps/fenli_app/android/local.properties
+apps/fenli_app/ios/Pods/
+apps/fenli_app/ios/.symlinks/
+apps/fenli_app/ios/Flutter/ephemeral/
+apps/fenli_app/windows/flutter/ephemeral/
+**/*.iml
+.idea/
+.vscode/
+# Local data / secrets
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+target
+**/.dart_tool
+**/build
+**/.gradle
+**/node_modules
+.git
+.github
+.idea
+.vscode
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+docs
+design

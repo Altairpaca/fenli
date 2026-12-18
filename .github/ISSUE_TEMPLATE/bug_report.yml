@@ -1,0 +1,29 @@
+name: Bug 报告
+description: 报告一个可复现的问题
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 请说明发生了什么，以及你期望的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 部署方式（Docker / 本地开发 / 版本号）
+        2. 平台（Android / iOS / Windows / Web）
+        3. 具体步骤
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 部署环境
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图（请先脱敏）

@@ -1,0 +1,27 @@
+services:
+  fenli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/altairpaca/fenli:latest
+    container_name: fenli
+    restart: unless-stopped
+    ports:
+      - "${FENLI_PORT:-8787}:8787"
+    volumes:
+      - fenli-data:/data
+    environment:
+      FENLI_ALLOW_REGISTRATION: "${FENLI_ALLOW_REGISTRATION:-true}"
+      FENLI_SESSION_DAYS: "${FENLI_SESSION_DAYS:-30}"
+      # 首次启动时若还没有任何用户，会创建该管理员账号（可选）
+      FENLI_BOOTSTRAP_USER: "${FENLI_BOOTSTRAP_USER:-}"
+      FENLI_BOOTSTRAP_PASSWORD: "${FENLI_BOOTSTRAP_PASSWORD:-}"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8787 && printf \"GET /health HTTP/1.0\\r\\n\\r\\n\" >&3 && head -1 <&3 | grep -q 200'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  fenli-data:

@@ -1,0 +1,25 @@
+name: 功能建议
+description: 提出新功能或改进建议
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的问题 / 场景
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的解决方案
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块
+      options:
+        - 记账核心 / 多账本
+        - 借贷 / 报销
+        - 导入导出 / 自动记账
+        - 服务器 / 权限 / 同步
+        - Android / iOS / Windows / Web
+        - 文档 / 设计 / 社区
