@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: apps/fenli_app
+        working-directory: apps/heliya_app
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -50,6 +50,6 @@ jobs:
         with:
           context: .
           push: false
-          tags: fenli:ci
+          tags: heliya:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max

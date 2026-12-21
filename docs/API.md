@@ -128,6 +128,6 @@ occurred_on 省略时默认服务器当前 UTC 日期。所有账户/分类必�
 
 ## 其他
 
-- GET /health → { status: "ok", service: "fenli-server", version }
+- GET /health → { status: "ok", service: "heliya-server", version }
 - 未知 /api/* 路径返回 JSON 404。
-- 静态站点：若 FENLI_WEB_DIR 存在 index.html，则 / 与其他非 API 路径回退到 Web 应用；否则 / 返回启动说明页。
+- 静态站点：若 HELIYA_WEB_DIR 存在 index.html，则 / 与其他非 API 路径回退到 Web 应用；否则 / 返回启动说明页。

@@ -1,21 +1,23 @@
 <div align="center">
 
-# 分厘 Fenli
+# 合厘 Heliya
 
-**分厘不差，账本自由。**
+**合厘不差，账本自由。**
 
 开源、本地优先、可自部署的多端记账平台 —— 面向个人、家庭与小微团队的随手记替代品。
 
-[![CI](https://github.com/Altairpaca/fenli/actions/workflows/ci.yml/badge.svg)](https://github.com/Altairpaca/fenli/actions/workflows/ci.yml)
+[![CI](https://github.com/Altairpaca/heliya/actions/workflows/ci.yml/badge.svg)](https://github.com/Altairpaca/heliya/actions/workflows/ci.yml)
 [![License: MPL-2.0 / AGPL-3.0](https://img.shields.io/badge/license-MPL--2.0%20%2B%20AGPL--3.0-0F766E.svg)](./LICENSES.md)
 [![Flutter](https://img.shields.io/badge/Flutter-Android%20%7C%20iOS%20%7C%20Windows%20%7C%20Web-02569B?logo=flutter)](https://flutter.dev)
 [![Rust](https://img.shields.io/badge/Rust-Axum%20%7C%20SQLite%20%7C%20SQLx-000000?logo=rust)](https://www.rust-lang.org)
 
-[下载 v0.1.0-alpha](https://github.com/Altairpaca/fenli/releases/tag/v0.1.0) · [在线文档](./docs) · [参与讨论](https://github.com/Altairpaca/fenli/discussions)
+[下载 v0.1.0-alpha（更名前构建）](https://github.com/Altairpaca/heliya/releases/tag/v0.1.0) · [在线文档](./docs) · [参与讨论](https://github.com/Altairpaca/heliya/discussions)
 
 </div>
 
 ---
+
+> **更名说明**：项目已由「分厘 Fenli」更名为「合厘 Heliya」。v0.1.0-alpha 发布得更早，其附件仍使用旧名与 `FENLI_*` 环境变量，仅作历史版本保留；从下一个版本起将统一提供 Heliya 命名的构建。
 
 ## 界面预览
 
@@ -35,9 +37,9 @@
 
 > 更多截图见 docs/screenshots/。
 
-## 为什么是分厘
+## 为什么是合厘
 
-随手记陪伴了很多人多年，但它的付费墙、私有接口与封闭数据让人不舒服。分厘要做的是**把随手记该有的体验完整做出来，同时把所有付费功能免费开源**：
+随手记陪伴了很多人多年，但它的付费墙、私有接口与封闭数据让人不舒服。合厘要做的是**把随手记该有的体验完整做出来，同时把所有付费功能免费开源**：
 
 - **多账本、多账户、多币种**：个人、家庭、旅行、副业各自独立，账户与分类跟随账本。
 - **复式记账内核**：所有交易生成平衡分录，余额、报表、预算、借贷、报销共享同一套口径，账目可审计。
@@ -47,15 +49,15 @@
 - **导入导出不锁定**：支持支付宝、微信支付、通用 CSV/Excel 账单导入与去重；支持账本 JSON 完整备份与 CSV 导出；后续支持随手记导出格式迁移。
 - **开源共治**：客户端/SDK 与核心 MPL-2.0，服务端 AGPL-3.0-or-later；DCO 贡献，不要求 CLA。
 
-> 分厘是原创开源项目，与随手记及其关联方无任何关系。我们不使用其商标、素材或私有接口。
+> 合厘是原创开源项目，与随手记及其关联方无任何关系。我们不使用其商标、素材或私有接口。
 
 ## 当前状态（v0.1.0-alpha / 第一个可运行版本）
 
 **已经可用**
 
-- Rust 核心（crates/fenli-core）：复式记账、分录校验、余额/收支汇总、预算口径、借贷利息、报销冲减；金额全部使用整数最小货币单位，不用浮点。
-- 导入器（crates/fenli-importer）：自动识别支付宝 CSV、微信支付 CSV/XLSX 与通用 CSV，支持 GBK/UTF-8、表头前说明行、退款/中性/失败交易处理与重复导入跳过。
-- 自托管服务端（services/fenli-server，Axum + SQLx + SQLite）：
+- Rust 核心（crates/heliya-core）：复式记账、分录校验、余额/收支汇总、预算口径、借贷利息、报销冲减；金额全部使用整数最小货币单位，不用浮点。
+- 导入器（crates/heliya-importer）：自动识别支付宝 CSV、微信支付 CSV/XLSX 与通用 CSV，支持 GBK/UTF-8、表头前说明行、退款/中性/失败交易处理与重复导入跳过。
+- 自托管服务端（services/heliya-server，Axum + SQLx + SQLite）：
   - 账号注册/登录/登出（Argon2 密码哈希、可撤销会话 Token）、可选关闭注册与首启管理员；
   - 账本、成员与 6 种角色（owner/admin/editor/approver/viewer/auditor）、邀请添加成员、所有权转移；
   - 账户、分类、交易（支出/收入/转账/退款/调整）、预算；
@@ -63,7 +65,7 @@
   - 报销（关联原支出、审批/驳回、部分/全部到账、自动冲减支出）；
   - 报表汇总、资产负债、账户余额；CSV / JSON 导出；审计日志；
   - 账单导入预览与提交（多部分表单上传）。
-- Flutter 客户端（apps/fenli_app）：登录/注册/服务器设置、账本切换与创建、概览仪表盘、账单明细与搜索筛选、记一笔/编辑/作废、报表（环形图与分类排行）、预算、借贷、报销、账户/分类管理、成员与角色、导入/导出、设置；适配手机与桌面宽屏。
+- Flutter 客户端（apps/heliya_app）：登录/注册/服务器设置、账本切换与创建、概览仪表盘、账单明细与搜索筛选、记一笔/编辑/作废、报表（环形图与分类排行）、预算、借贷、报销、账户/分类管理、成员与角色、导入/导出、设置；适配手机与桌面宽屏。
 - 自动化测试与验证：Rust 核心/导入器 13 个单测 + 服务端 2 个端到端集成测试（覆盖认证、角色越权、完整记账、借贷、报销、报表、导出、审计、所有权转移）；Flutter analyze 零问题 + widget 测试；Flutter Web release 构建与 Playwright 真实浏览器流程验证（登录、建账本、记账、预算、借贷/还款、报销/到账、账户管理、导出下载）；Android debug/release APK 构建验证。
 
 **正在/计划中（路线图，详见 [ROADMAP.md](./ROADMAP.md)）**
@@ -80,7 +82,7 @@
 
 ~~~bash
 cp .env.example .env
-# 可选：编辑 .env 设置 FENLI_PORT、关闭注册或设置首启管理员
+# 可选：编辑 .env 设置 HELIYA_PORT、关闭注册或设置首启管理员
 docker compose up -d --build
 ~~~
 
@@ -90,9 +92,9 @@ docker compose up -d --build
 - 健康检查：http://localhost:8787/health
 - API 基础：http://localhost:8787/api/v1
 
-首次打开 Web 端 → 创建账号 → 创建账本，即可开始记账。数据持久化在 Docker 卷 fenli-data 的 /data/fenli.db 中。
+首次打开 Web 端 → 创建账号 → 创建账本，即可开始记账。数据持久化在 Docker 卷 heliya-data 的 /data/heliya.db 中。
 
-> 默认允许自助注册；家庭/团队使用可以设置 FENLI_ALLOW_REGISTRATION=false，并在 .env 中配置 FENLI_BOOTSTRAP_USER / FENLI_BOOTSTRAP_PASSWORD（仅在数据库没有任何用户时创建一次）。
+> 默认允许自助注册；家庭/团队使用可以设置 HELIYA_ALLOW_REGISTRATION=false，并在 .env 中配置 HELIYA_BOOTSTRAP_USER / HELIYA_BOOTSTRAP_PASSWORD（仅在数据库没有任何用户时创建一次）。
 
 ### 反向代理 / 内网穿透
 
@@ -111,20 +113,20 @@ docker compose up -d --build
 ### 运行服务端
 
 ~~~bash
-# 终端 1：启动后端（默认 127.0.0.1:8787，数据文件 fenli.db）
-FENLI_DB_URL="sqlite://fenli.db?mode=rwc" FENLI_BIND=127.0.0.1:8787 cargo run -p fenli-server
+# 终端 1：启动后端（默认 127.0.0.1:8787，数据文件 heliya.db）
+HELIYA_DB_URL="sqlite://heliya.db?mode=rwc" HELIYA_BIND=127.0.0.1:8787 cargo run -p heliya-server
 
 # 运行全部 Rust 测试
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 ~~~
 
-启动时设置 FENLI_WEB_DIR=apps/fenli_app/build/web 即可让服务端同时托管 Web 客户端；不设置时访问 / 会看到启动提示页。
+启动时设置 HELIYA_WEB_DIR=apps/heliya_app/build/web 即可让服务端同时托管 Web 客户端；不设置时访问 / 会看到启动提示页。
 
 ### 运行 Flutter 客户端
 
 ~~~bash
-cd apps/fenli_app
+cd apps/heliya_app
 flutter pub get
 flutter run -d chrome          # Web 开发（需要 Chrome）
 flutter run -d windows         # Windows 桌面（在 Windows 上）
@@ -140,12 +142,12 @@ Web 端默认连接当前站点地址；移动端/桌面端可在登录页的「
 ## 仓库结构
 
 ~~~
-fenli/
-├── apps/fenli_app/            # Flutter 客户端（Android / iOS / Windows / Web）
+heliya/
+├── apps/heliya_app/            # Flutter 客户端（Android / iOS / Windows / Web）
 ├── crates/
-│   ├── fenli-core/            # 复式记账、报表、校验（Rust，MPL-2.0）
-│   └── fenli-importer/        # 支付宝/微信/通用账单导入（Rust，MPL-2.0）
-├── services/fenli-server/     # 自托管服务端（Axum + SQLx + SQLite，AGPL-3.0-or-later）
+│   ├── heliya-core/            # 复式记账、报表、校验（Rust，MPL-2.0）
+│   └── heliya-importer/        # 支付宝/微信/通用账单导入（Rust，MPL-2.0）
+├── services/heliya-server/     # 自托管服务端（Axum + SQLx + SQLite，AGPL-3.0-or-later）
 ├── docs/                      # 产品、架构、协议、部署、ADR
 ├── licenses/                  # AGPL-3.0 等许可证全文
 ├── Dockerfile / docker-compose.yml / .env.example
@@ -160,16 +162,16 @@ flowchart LR
         UI[UI / 状态管理] --> API[HTTP API Client]
     end
     API -->|HTTPS / JSON / Multipart| Server[Rust Axum 服务端]
-    subgraph Server["services/fenli-server"]
+    subgraph Server["services/heliya-server"]
         Auth[认证 / 会话] --> Routes[路由与权限校验]
-        Routes --> CoreCrate[fenli-core 复式记账 / 报表]
-        Routes --> ImportCrate[fenli-importer 账单解析]
-        Routes --> DB[(SQLite / fenli.db)]
+        Routes --> CoreCrate[heliya-core 复式记账 / 报表]
+        Routes --> ImportCrate[heliya-importer 账单解析]
+        Routes --> DB[(SQLite / heliya.db)]
     end
 ~~~
 
 - **金额**：i64 最小货币单位（人民币为“分”），汇率预留；不使用浮点。
-- **账本模型**：资产/负债类 postings 与收入/支出分类 postings 组成平衡分录；支出/退款/报销/借贷的借贷方向集中在 fenli-core 里单测覆盖。
+- **账本模型**：资产/负债类 postings 与收入/支出分类 postings 组成平衡分录；支出/退款/报销/借贷的借贷方向集中在 heliya-core 里单测覆盖。
 - **权限**：所有账本接口先查 memberships；编辑/审批/管理/审计分别校验角色；系统生成的借贷/报销交易不可通过普通交易接口修改或作废。
 - **审计**：交易、借贷、报销、成员、账本、导入等关键操作写入 audit_logs。
 
@@ -185,12 +187,12 @@ flowchart LR
 
 ## 开源许可证
 
-分厘采用分模块开源策略，详见 [LICENSES.md](./LICENSES.md)：
+合厘采用分模块开源策略，详见 [LICENSES.md](./LICENSES.md)：
 
 | 模块 | 许可证 |
 |---|---|
-| 客户端 apps/fenli_app、SDK、crates/fenli-core、crates/fenli-importer | MPL-2.0 |
-| 服务端 services/fenli-server、relay（未来） | AGPL-3.0-or-later |
+| 客户端 apps/heliya_app、SDK、crates/heliya-core、crates/heliya-importer | MPL-2.0 |
+| 服务端 services/heliya-server、relay（未来） | AGPL-3.0-or-later |
 | 文档与协议规范 | CC-BY-4.0（代码示例沿用对应代码许可证） |
 
 - 贡献请遵循 DCO（提交 Signed-off-by），无需签署 CLA；见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
@@ -198,7 +200,7 @@ flowchart LR
 
 ## 参与共建
 
-分厘还在早期，非常需要以下方向的贡献者：
+合厘还在早期，非常需要以下方向的贡献者：
 
 - Rust：账本内核、导入解析器、E2EE、同步协议、PostgreSQL 后端；
 - Flutter：UI/UX、移动端体验、桌面端、组件测试；
@@ -215,4 +217,4 @@ flowchart LR
 
 ---
 
-**分厘不差，账本自由。** 如果分厘对你有用，欢迎 Star、提 Issue、写 PR，或者把它部署到你自己的服务器上。
+**合厘不差，账本自由。** 如果合厘对你有用，欢迎 Star、提 Issue、写 PR，或者把它部署到你自己的服务器上。

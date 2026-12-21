@@ -3,14 +3,14 @@
 ## 1. 目标与原则
 
 - **本地优先/数据自主**：自托管优先，用户数据只保存在自己选择的服务器与设备；客户端不依赖任何第三方云服务。
-- **单一账本内核**：所有金额、余额、预算、借贷、报销与报表口径集中在 Rust 核心（crates/fenli-core），任何客户端与接口不得另算一套。
+- **单一账本内核**：所有金额、余额、预算、借贷、报销与报表口径集中在 Rust 核心（crates/heliya-core），任何客户端与接口不得另算一套。
 - **复式记账**：所有交易由平衡分录（posting）组成，借贷必相等；支持审计与完整性校验。
 - **渐进式去中心化**：先交付中心化自托管服务器并把核心功能/测试做扎实；随后在同一 op-log 模型上增加局域网配对同步与 E2EE（见 docs/PROTOCOL_V0.1.md）。
 - **开源可共创**：客户端/核心 MPL-2.0，服务端 AGPL-3.0-or-later；协议与数据格式公开，第三方可独立实现。
 
 ## 2. 组件
 
-### 2.1 客户端 apps/fenli_app（Flutter）
+### 2.1 客户端 apps/heliya_app（Flutter）
 
 - UI 与状态：Material 3，自研轻量状态管理（AppState + AppScope）；顶部/底部导航适配手机与桌面宽屏。
 - 网络层（lib/api.dart）：HTTP JSON + Multipart 上传，Bearer Token 会话；Web 端默认同源服务器，移动/桌面端可配置服务器地址。
@@ -20,7 +20,7 @@
   - iOS/Windows 需要各自平台构建（当前开发环境为 Linux，CI 可在对应平台补充构建任务）；
   - Android 自动记账将通过平台通道调用 Kotlin NotificationListenerService/短信/无障碍能力（路线图）。
 
-### 2.2 共享核心 crates/fenli-core（Rust，MPL-2.0）
+### 2.2 共享核心 crates/heliya-core（Rust，MPL-2.0）
 
 - 模型：Ledger、Account、Category、Transaction、Posting、Budget、Loan、LoanRepayment、Reimbursement*、Role。
 - 规则：
@@ -45,7 +45,7 @@
   - net_worth：资产余额合计、负债余额取反为“欠款”、净资产 = 资产 + 负债余额（负债余额为负）；
   - budget_spent：总预算=区间费用净额；分类预算=该分类净支出。
 
-### 2.3 导入器 crates/fenli-importer（Rust，MPL-2.0）
+### 2.3 导入器 crates/heliya-importer（Rust，MPL-2.0）
 
 - 输入：文件名/字节（CSV、XLSX/XLS）。
 - 解码：UTF-8（去 BOM）或 GB18030 回退；XLSX 使用 calamine 读取首个工作表并忽略空行。
@@ -54,17 +54,17 @@
 - 去重（服务端）：交易单号优先，缺失时由来源+日期+类型+金额+对手+商品+支付方式生成 SHA-256 指纹，写入 transactions.external_id；重复预览标记、提交跳过。
 - 分类（服务端）：分类名直接命中 → 内置常见商户关键词规则 → 用户指定默认分类 → 其他/其他收入。
 
-### 2.4 服务端 services/fenli-server（Rust，AGPL-3.0-or-later）
+### 2.4 服务端 services/heliya-server（Rust，AGPL-3.0-or-later）
 
 - 技术栈：Axum 0.8、Tokio、SQLx 0.8（SQLite）、Argon2、Serde、tower-http（CORS、Trace、静态文件、压缩）。
-- 启动：读取环境变量；初始化 SQLite 连接池（自动建库、开启外键）；运行内嵌迁移（sqlx::migrate!）；可选首次启动管理员；监听 HTTP；若 FENLI_WEB_DIR/index.html 存在则作为静态站点并提供 SPA fallback，否则返回启动提示页。
+- 启动：读取环境变量；初始化 SQLite 连接池（自动建库、开启外键）；运行内嵌迁移（sqlx::migrate!）；可选首次启动管理员；监听 HTTP；若 HELIYA_WEB_DIR/index.html 存在则作为静态站点并提供 SPA fallback，否则返回启动提示页。
 - 认证：Argon2 密码哈希；登录生成 32 字节随机 Token，服务端保存其 SHA-256；sessions 带过期时间；AuthUser extractor 校验 Bearer Token。
 - 鉴权：每个账本接口先调用 get_membership 查角色，再按操作要求 require_edit / require_approve / require_manage_ledger / require_audit；查询均限制在 ledger_id 范围内，防跨账本访问。
 - 数据表：users、sessions、ledgers、memberships、accounts、categories、transactions、postings、budgets、loans、loan_repayments、reimbursements、reimbursement_items、reimbursement_payouts、audit_logs（见 migrations/0001_init.sql）。
 - 事务：写操作（创建交易/借贷/报销/导入/成员变更等）在 SQLite 事务中完成；任何错误整体回滚。
 - 系统账户/分类：按 system_key 在账本内唯一；首次借贷/报销时写入并标 is_system；普通交易接口拒绝使用系统账户和系统分类。
 - 审计：关键动作写入 audit_logs（JSON 详情）；仅 owner/admin/auditor 可查看。
-- 静态 Web：FENLI_WEB_DIR 指向 Flutter Web 构建产物；服务端不依赖外部 CDN（默认 Flutter Web 可能需要 fonts.gstatic.com 的 Roboto/Noto 字体，离线环境建议评估打包本地字体）。
+- 静态 Web：HELIYA_WEB_DIR 指向 Flutter Web 构建产物；服务端不依赖外部 CDN（默认 Flutter Web 可能需要 fonts.gstatic.com 的 Roboto/Noto 字体，离线环境建议评估打包本地字体）。
 
 ### 2.5 当前与目标部署形态
 
@@ -86,7 +86,7 @@
 ## 4. 安全与隐私现状
 
 - 密码/Session 安全见 SECURITY.md；当前无 E2EE、无静态数据库加密（可依赖磁盘/卷加密与主机访问控制）。
-- 默认允许注册（自托管可通过 FENLI_ALLOW_REGISTRATION=false 关闭）。
+- 默认允许注册（自托管可通过 HELIYA_ALLOW_REGISTRATION=false 关闭）。
 - 公网部署必须放 HTTPS 反向代理；建议配合 Tailscale/frp/Cloudflare Tunnel 做内网穿透与访问控制。
 - 客户端会把 Token 存在平台本地存储（shared_preferences）；不要在共享设备上保持登录。
 

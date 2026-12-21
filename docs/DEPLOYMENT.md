@@ -4,13 +4,13 @@
 
 - Linux x86_64/arm64、macOS 或 Windows（Docker Desktop / WSL2）；或直接运行 Rust 二进制。
 - Docker 24+ 与 docker compose v2（推荐）。
-- 端口：默认 8787（可通过 FENLI_PORT 修改）。
+- 端口：默认 8787（可通过 HELIYA_PORT 修改）。
 
 ## 2. Docker Compose 一键部署
 
 ~~~bash
-git clone https://github.com/Altairpaca/fenli.git
-cd fenli
+git clone https://github.com/Altairpaca/heliya.git
+cd heliya
 cp .env.example .env
 # 建议编辑 .env：设置端口、是否允许注册、首启管理员等
 docker compose up -d --build
@@ -18,35 +18,35 @@ docker compose up -d --build
 
 第一次构建需要拉取 Rust/Flutter 构建镜像，耗时较长；之后可复用缓存。
 
-访问 http://主机IP:8787 打开 Web 客户端。数据保存在 Docker 卷 fenli-data（容器内 /data/fenli.db）。
+访问 http://主机IP:8787 打开 Web 客户端。数据保存在 Docker 卷 heliya-data（容器内 /data/heliya.db）。
 
 ### 关闭自助注册（家庭/团队）
 
 ~~~env
-FENLI_ALLOW_REGISTRATION=false
-FENLI_BOOTSTRAP_USER=admin
-FENLI_BOOTSTRAP_PASSWORD=请换成强密码
+HELIYA_ALLOW_REGISTRATION=false
+HELIYA_BOOTSTRAP_USER=admin
+HELIYA_BOOTSTRAP_PASSWORD=请换成强密码
 ~~~
 
-仅在数据库没有任何用户时创建一次管理员。之后管理员可登录，其他成员需要……（当前版本：管理员可临时将 FENLI_ALLOW_REGISTRATION=true 让成员自行注册，再添加为账本成员；邀请链接/管理员创建用户将在后续版本加入）。
+仅在数据库没有任何用户时创建一次管理员。之后管理员可登录，其他成员需要……（当前版本：管理员可临时将 HELIYA_ALLOW_REGISTRATION=true 让成员自行注册，再添加为账本成员；邀请链接/管理员创建用户将在后续版本加入）。
 
 ## 3. 不使用 Docker：直接运行二进制（开发者）
 
 ~~~bash
-cargo build --release -p fenli-server
-FENLI_DB_URL="sqlite:///var/lib/fenli/fenli.db?mode=rwc" \
-FENLI_BIND="0.0.0.0:8787" \
-FENLI_WEB_DIR="/opt/fenli/web" \
-./target/release/fenli-server
+cargo build --release -p heliya-server
+HELIYA_DB_URL="sqlite:///var/lib/heliya/heliya.db?mode=rwc" \
+HELIYA_BIND="0.0.0.0:8787" \
+HELIYA_WEB_DIR="/opt/heliya/web" \
+./target/release/heliya-server
 ~~~
 
-- FENLI_DB_URL：SQLite 文件地址；默认 sqlite://fenli.db
-- FENLI_BIND：监听地址；默认 0.0.0.0:8787
-- FENLI_WEB_DIR：Flutter Web 构建产物路径（可选）
-- FENLI_ALLOW_REGISTRATION：true/false
-- FENLI_SESSION_DAYS：会话有效天数（默认 30）
-- FENLI_CORS_ORIGINS：逗号分隔允许来源；默认 *（使用 Bearer Token，无 Cookie）
-- FENLI_BOOTSTRAP_USER / FENLI_BOOTSTRAP_PASSWORD：首次启动管理员
+- HELIYA_DB_URL：SQLite 文件地址；默认 sqlite://heliya.db
+- HELIYA_BIND：监听地址；默认 0.0.0.0:8787
+- HELIYA_WEB_DIR：Flutter Web 构建产物路径（可选）
+- HELIYA_ALLOW_REGISTRATION：true/false
+- HELIYA_SESSION_DAYS：会话有效天数（默认 30）
+- HELIYA_CORS_ORIGINS：逗号分隔允许来源；默认 *（使用 Bearer Token，无 Cookie）
+- HELIYA_BOOTSTRAP_USER / HELIYA_BOOTSTRAP_PASSWORD：首次启动管理员
 
 ## 4. HTTPS 与内网穿透
 
@@ -61,7 +61,7 @@ Nginx 示例：
 ~~~nginx
 server {
     listen 443 ssl http2;
-    server_name fenli.example.com;
+    server_name heliya.example.com;
     ssl_certificate     /etc/ssl/fullchain.pem;
     ssl_certificate_key /etc/ssl/privkey.pem;
     client_max_body_size 25m;
@@ -75,19 +75,19 @@ server {
 }
 ~~~
 
-客户端登录页填写 https://fenli.example.com 或 Tailnet 地址即可。Web 端默认使用当前页面同源地址。
+客户端登录页填写 https://heliya.example.com 或 Tailnet 地址即可。Web 端默认使用当前页面同源地址。
 
 ## 5. 备份与恢复
 
-- 数据文件：容器卷内 /data/fenli.db（WAL 模式可能附带 fenli.db-wal、fenli.db-shm）。
+- 数据文件：容器卷内 /data/heliya.db（WAL 模式可能附带 heliya.db-wal、heliya.db-shm）。
 - 建议定期备份（先停服或使用 SQLite 在线备份命令）：
 
 ~~~bash
-# 在宿主机上（示例：使用 docker 卷名 fenli_fenli-data）
-docker compose stop fenli
-docker run --rm -v fenli_fenli-data:/data -v "$(pwd)/backup:/backup" alpine \
-  tar czf /backup/fenli-$(date +%F).tar.gz -C /data .
-docker compose start fenli
+# 在宿主机上（示例：使用 docker 卷名 heliya_heliya-data）
+docker compose stop heliya
+docker run --rm -v heliya_heliya-data:/data -v "$(pwd)/backup:/backup" alpine \
+  tar czf /backup/heliya-$(date +%F).tar.gz -C /data .
+docker compose start heliya
 ~~~
 
 - 恢复：停止服务，将备份解压回数据卷，再启动；请在测试环境先验证。
@@ -108,7 +108,7 @@ docker compose up -d --build
 - [ ] 关闭或按需开放注册；使用强密码管理员
 - [ ] 限制上传大小（反向代理 client_max_body_size 25m）
 - [ ] 定期备份并做恢复演练
-- [ ] 不要把 fenli.db 暴露在 Web 目录
+- [ ] 不要把 heliya.db 暴露在 Web 目录
 - [ ] 关注 GitHub Security Advisory 与版本更新
 
 ## 8. 已知限制（v0.1.0-alpha）

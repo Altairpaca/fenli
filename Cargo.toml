@@ -1,16 +1,16 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/fenli-core",
-    "crates/fenli-importer",
-    "services/fenli-server",
+    "crates/heliya-core",
+    "crates/heliya-importer",
+    "services/heliya-server",
 ]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
 license = "MPL-2.0"
-repository = "https://github.com/Altairpaca/fenli"
+repository = "https://github.com/Altairpaca/heliya"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

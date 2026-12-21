@@ -4,12 +4,12 @@
 
 ## 背景
 
-分厘希望（1）允许第三方在闭源/商业产品中集成客户端与核心，降低生态门槛；（2）确保服务端不会被拿去做闭源 SaaS 而不回馈社区；（3）保持项目本身永远开源、可自托管替代任何托管服务；（4）兼容 App Store 等应用商店分发（普通 GPL 在 iOS 上有额外冲突）。
+合厘希望（1）允许第三方在闭源/商业产品中集成客户端与核心，降低生态门槛；（2）确保服务端不会被拿去做闭源 SaaS 而不回馈社区；（3）保持项目本身永远开源、可自托管替代任何托管服务；（4）兼容 App Store 等应用商店分发（普通 GPL 在 iOS 上有额外冲突）。
 
 ## 决策
 
-- 客户端 apps/fenli_app、SDK、crates/fenli-core、crates/fenli-importer：**MPL-2.0**（文件级 copyleft，可与闭源代码组合分发）。
-- 服务端 services/fenli-server、未来 relay/官方服务端组件：**AGPL-3.0-or-later**。
+- 客户端 apps/heliya_app、SDK、crates/heliya-core、crates/heliya-importer：**MPL-2.0**（文件级 copyleft，可与闭源代码组合分发）。
+- 服务端 services/heliya-server、未来 relay/官方服务端组件：**AGPL-3.0-or-later**。
 - 文档与协议规范：**CC-BY-4.0**（代码示例沿用对应代码许可证）。
 - 贡献者通过 **DCO**（Signed-off-by）确认原创/授权，无 CLA。
 - 名称、Logo 保留商标权；修改版分发不得造成官方来源混淆。

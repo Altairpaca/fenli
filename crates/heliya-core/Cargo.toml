@@ -1,0 +1,13 @@
+[package]
+name = "heliya-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core double-entry ledger domain logic for Heliya"
+
+[dependencies]
+serde.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true

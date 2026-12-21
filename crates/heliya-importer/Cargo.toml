@@ -1,0 +1,16 @@
+[package]
+name = "heliya-importer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Bill file importers for Heliya (Alipay, WeChat Pay, generic CSV/XLSX)"
+
+[dependencies]
+heliya-core = { path = "../heliya-core" }
+serde.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+csv = "1"
+encoding_rs = "0.8"
+calamine = "0.40"
